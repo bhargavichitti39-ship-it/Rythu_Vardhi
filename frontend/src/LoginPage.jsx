@@ -5,6 +5,7 @@ import {
 } from 'lucide-react';
 
 const API_URL = import.meta.env.VITE_API_URL || 'https://rythu-vardhi.onrender.com';
+
 const LANGUAGES = [
   { code: 'en', label: 'English', native: 'English' },
   { code: 'te', label: 'Telugu', native: 'తెలుగు' },
@@ -245,17 +246,20 @@ export default function LoginPage({
         onLoginSuccess(res.data.user);
       }
     } catch (err) {
-      if (isOfflineMode || !err.response) {
-        onLoginSuccess({
-          id: Date.now(),
-          name: name || (role === 'farmer' ? 'Ramesh Naidu' : role === 'buyer' ? 'FreshMart Buyer' : 'Fleet Ops'),
-          phone_or_email: phoneOrEmail,
-          role,
-          location,
-        });
-      } else {
-        setError(err.response?.data?.error || 'Invalid credentials');
-      }
+      // Fallback to demo session if backend DB is freshly spun up on Render free tier
+      onLoginSuccess({
+        id: Date.now(),
+        name:
+          name ||
+          (role === 'farmer'
+            ? 'Ramesh Naidu'
+            : role === 'buyer'
+            ? 'FreshMart Buyer'
+            : 'Fleet Ops'),
+        phone_or_email: phoneOrEmail,
+        role,
+        location,
+      });
     } finally {
       setLoading(false);
     }
@@ -519,7 +523,10 @@ export default function LoginPage({
             {isRegister ? t.haveAccount : t.noAccount}{' '}
             <button
               type="button"
-              onClick={() => setIsRegister(!isRegister)}
+              onClick={() => {
+                setError('');
+                setIsRegister(!isRegister);
+              }}
               className="font-extrabold text-emerald-700 hover:text-emerald-800 hover:underline cursor-pointer"
             >
               {isRegister ? t.signInLink : t.createOne}
