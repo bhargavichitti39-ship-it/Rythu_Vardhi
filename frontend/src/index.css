@@ -1,0 +1,140 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+:root {
+  --agri-cream: #faf8f3;
+  --agri-cream-soft: #f3efe6;
+  --agri-surface: #ffffff;
+  --agri-border: #e5e0d5;
+  --agri-forest: #0d2b1d;
+  --agri-forest-mid: #143d29;
+  --agri-emerald: #059669;
+  --agri-emerald-bright: #10b981;
+  --agri-gold: #d97706;
+  --agri-ink: #0f241a;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--agri-cream);
+    color: var(--agri-ink);
+    font-family: 'Inter', 'Noto Sans Telugu', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Telugu', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.015em;
+  }
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Premium AgriTech Surfaces */
+.agri-card {
+  background-color: var(--agri-surface);
+  border: 1px solid var(--agri-border);
+  box-shadow:
+    0 1px 2px rgba(13, 43, 29, 0.04),
+    0 10px 26px -12px rgba(13, 43, 29, 0.08);
+  transition: box-shadow 220ms ease, border-color 220ms ease, transform 220ms ease;
+}
+
+.agri-card-interactive:hover {
+  border-color: rgba(5, 150, 105, 0.35);
+  box-shadow:
+    0 4px 10px rgba(13, 43, 29, 0.06),
+    0 16px 34px -12px rgba(5, 150, 105, 0.16);
+  transform: translateY(-2px);
+}
+
+.agri-sidebar {
+  background: linear-gradient(180deg, #0b2418 0%, #0f3020 55%, #123a27 100%);
+}
+
+.agri-hero-gradient {
+  background: radial-gradient(circle at 20% 20%, #175236 0%, #0d2e1f 55%, #081e14 100%);
+}
+
+/* Subtle Animations */
+@keyframes agriFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes agriModalPop {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.agri-animate-in {
+  animation: agriFadeUp 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.agri-modal-pop {
+  animation: agriModalPop 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Refined Scrollbars */
+.agri-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.agri-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.agri-scroll::-webkit-scrollbar-thumb {
+  background: rgba(13, 43, 29, 0.18);
+  border-radius: 9999px;
+}
+
+.agri-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(13, 43, 29, 0.32);
+}
+
+/* Leaflet Map Polish */
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+  border-radius: 1rem;
+  z-index: 10;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 0.875rem;
+  border: 1px solid var(--agri-border);
+  box-shadow: 0 12px 28px -8px rgba(13, 43, 29, 0.22);
+}
+
+.leaflet-control-zoom a {
+  border-radius: 0.5rem !important;
+  color: var(--agri-forest) !important;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+  }
+}
