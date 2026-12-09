@@ -4,7 +4,7 @@ import {
   ArrowRight, Lock, User, MapPin, Phone, Globe, Check, ChevronDown, ShieldCheck, Truck, Sparkles
 } from 'lucide-react';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+const API_URL = import.meta.env.VITE_API_URL || 'https://rythu-vardhi.onrender.com';
 const LANGUAGES = [
   { code: 'en', label: 'English', native: 'English' },
   { code: 'te', label: 'Telugu', native: 'తెలుగు' },
