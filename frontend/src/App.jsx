@@ -14,8 +14,7 @@ import {
 import { QRCodeSVG } from 'qrcode.react';
 import LoginPage from './LoginPage';
 
-const API_URL = 'http://localhost:5000';
-
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 const LANGUAGES = [
   { code: 'en', label: 'English', native: 'English', speech: 'en-IN' },
   { code: 'te', label: 'Telugu', native: 'తెలుగు', speech: 'te-IN' },
